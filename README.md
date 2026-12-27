@@ -28,7 +28,7 @@ $ echo $?
 
 ### 手順
 
-#### リリースの zip から
+#### リリースの ZIP から
 
 [Releases](https://github.com/aviscaerulea/tally/releases/latest) から最新の zip をダウンロードしてください。任意のフォルダへ展開すると、`tally.exe` をそのまま実行できます。
 
