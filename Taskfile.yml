@@ -18,6 +18,13 @@ tasks:
       - pwsh -NoProfile -Command "New-Item -ItemType Directory -Force -Path '{{.OUT_DIR}}' | Out-Null"
       - cl /utf-8 /EHsc /std:c++17 /Zi /Od /Fe:{{.OUT_DIR}}/tally.exe /Fo:{{.OUT_DIR}}/ /Fd:{{.OUT_DIR}}/ tally.cpp advapi32.lib ole32.lib
 
+  test:
+    desc: 要件テストのビルドと実行
+    cmds:
+      - pwsh -NoProfile -Command "New-Item -ItemType Directory -Force -Path '{{.OUT_DIR}}' | Out-Null"
+      - cl /utf-8 /EHsc /std:c++17 /Zi /Od /Fe:{{.OUT_DIR}}/tally_test.exe /Fo:{{.OUT_DIR}}/ /Fd:{{.OUT_DIR}}/tally_test.pdb tally_test.cpp advapi32.lib ole32.lib
+      - '{{.OUT_DIR}}/tally_test.exe'
+
   release:
     desc: リリースビルド & zip パッケージング
     deps: [clean]

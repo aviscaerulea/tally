@@ -7,9 +7,10 @@
 !/CLAUDE.md
 !/README.md
 !/README.en.md
-!/SPEC.md
+!/spec.md
 !/Taskfile.yml
 !/tally.cpp
+!/tally_test.cpp
 
 # 管理対象ディレクトリ
 !/.github/

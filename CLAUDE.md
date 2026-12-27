@@ -1,12 +1,9 @@
-@README.md
-@SPEC.md
-
 ## ビルド環境
 
-- **OS**: Windows 11
-- **コンパイラ**: Visual Studio 2019 以降（VC++ ツールチェーン）
-- **ビルドツール**: [Task](https://taskfile.dev/)
-- **実行環境**: PowerShell 7 (pwsh)
+- OS：Windows 11
+- コンパイラ：Visual Studio 2019 以降（VC++ ツールチェーン）
+- ビルドツール：[Task](https://taskfile.dev/)
+- 実行環境：PowerShell 7 (pwsh)
 
 ## ビルド方法
 
@@ -38,30 +35,31 @@ task clean
 - デバッグ: `out/tally.exe`
 - リリース: `out/tally-1.1.0-x64.zip`
 
-## 動作確認
+## テスト方法
 
-### 基本動作確認
+### 自動テスト
+
+`tally_test.cpp` が `spec.md` の要件を番号ごとに確かめる。Visual Studio の開発環境をロードしてから実行する。
 
 ```powershell
-# Web 会議アプリなしで実行
-.\out\tally.exe
-# 期待結果: "idle" と表示、$LASTEXITCODE == 1
-
-# Web 会議アプリ（Teams, Zoom 等）を起動してカメラとマイクを ON
-.\out\tally.exe
-# 期待結果: "meeting" と表示、$LASTEXITCODE == 0
-
-# 詳細情報を表示
-.\out\tally.exe --verbose
-# 使用中のアプリとデバイスが stderr に出力される
+task test
 ```
 
-### テストケース
+- 要件を足すか変えるとき、番号を名前に含むテストを同じ変更に含める
+- テストは `tally.cpp` を直接取り込み、HKCU を一時キーへ、WASAPI を偽物へ差し替える
 
-1. **アイドル状態**: カメラもマイクも使用していない → `idle` (exit 1)
-2. **カメラのみ**: カメラのみ使用中 → `meeting` (exit 0)
-3. **マイクのみ**: マイクのみ使用中 → `meeting` (exit 0)
-4. **ミーティング中**: カメラとマイク両方使用中 → `meeting` (exit 0)
+### 実機での動作確認
+
+実機のデバイスを使う検出は自動テストの対象外なので、ビルドした `out/tally.exe` を次の状態で実行して確かめる。
+
+| カメラ | マイク | 標準出力 | 終了コード |
+| --- | --- | --- | --- |
+| OFF | OFF | `idle` | `1` |
+| ON | OFF | `meeting` | `0` |
+| OFF | ON | `meeting` | `0` |
+| ON | ON | `meeting` | `0` |
+
+`--verbose` を付けると、`Microphone in use` と `Camera in use` の `YES` と `NO` で、どちらを検出したかが分かる。
 
 ## デバッグ
 
@@ -84,3 +82,7 @@ reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManage
 - advapi32.lib (レジストリアクセス用)
 - ole32.lib (COM/WASAPI 用)
 
+## 参考
+
+- README.md
+- spec.md
