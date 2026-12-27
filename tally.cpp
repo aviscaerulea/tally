@@ -7,7 +7,7 @@
  * 【終了コード】
  *   0: ミーティング中（マイクまたはカメラが使用中）
  *   1: アイドル状態（両方使用中ではない）
- *   2: エラー
+ *   2: エラー（現在は未使用、将来の拡張用）
  *
  * 【標準出力】
  *   "meeting" または "idle"
@@ -242,7 +242,7 @@ int main(int argc, char* argv[]) {
             std::cout << "Exit codes:" << std::endl;
             std::cout << "  0: Meeting in progress (microphone OR camera in use)" << std::endl;
             std::cout << "  1: Idle (not in meeting)" << std::endl;
-            std::cout << "  2: Error" << std::endl;
+            std::cout << "  2: Error (currently unused, reserved for future use)" << std::endl;
             std::cout << std::endl;
             std::cout << "Output:" << std::endl;
             std::cout << "  stdout: \"meeting\" or \"idle\"" << std::endl;

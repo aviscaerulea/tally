@@ -60,7 +60,7 @@ It prints `meeting` or `idle` to stdout.
 | --- | --- |
 | `0` | In a meeting (microphone or camera in use) |
 | `1` | Idle (neither in use) |
-| `2` | Error |
+| `2` | Error (currently unused, reserved for future use) |
 
 From PowerShell, you can judge the result from the exit code.
 
