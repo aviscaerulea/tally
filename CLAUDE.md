@@ -82,4 +82,5 @@ reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManage
 ## 参考
 
 - README.md
+- constitution.md
 - spec.md
