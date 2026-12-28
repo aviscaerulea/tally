@@ -7,11 +7,6 @@
 
 ## ビルド方法
 
-### 前提条件
-
-- Visual Studio の C++ ビルドツールがインストールされていること
-- [Task](https://taskfile.dev/) がインストールされていること
-
 ### ビルド手順
 
 PowerShell（pwsh）で以下を実行する。`build.ps1` が Visual Studio の開発環境を読み込むため、事前の有効化は要らない。
@@ -42,7 +37,7 @@ task clean
 task test
 ```
 
-- 要件を足すか変えるとき、番号を名前に含むテストを同じ変更に含める
+- 要件のテストを書くとき、名前に要件の番号を含める
 - テストは `tally.cpp` を直接取り込み、HKCU を一時キーへ、WASAPI を偽物へ差し替える
 
 ### 実機での動作確認
@@ -58,6 +53,13 @@ task test
 
 `--verbose` を付けると、`Microphone in use` と `Camera in use` の `YES` と `NO` で、どちらを検出したかが分かる。
 
+## リリース方法
+
+1. `task test` が全件通ることを確かめる（GHA はテストを実行しない）
+2. `gh-release` スキルでリリースする（main とタグの push から Scoop bucket の更新まで行う）
+
+`task release` は手元に ZIP を作るだけで、公開はしない。
+
 ## デバッグ
 
 レジストリの状態を直接確認する場合:
@@ -71,13 +73,6 @@ reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManage
 ```
 
 `LastUsedTimeStop` が `0x0` のエントリがあれば、そのアプリがデバイスを使用中。
-
-## 依存関係
-
-- Windows API (Registry API, WASAPI)
-- C++ 標準ライブラリ
-- advapi32.lib (レジストリアクセス用)
-- ole32.lib (COM/WASAPI 用)
 
 ## 参考
 
