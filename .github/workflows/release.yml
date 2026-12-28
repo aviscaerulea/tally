@@ -10,33 +10,25 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    name: Build and release
+  build-and-release:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up MSVC
-        uses: ilammy/msvc-dev-cmd@v1
-
-      - name: Set up Task
-        uses: arduino/setup-task@v2
-
-      - name: Resolve version
-        id: ver
-        shell: pwsh
-        env:
-          TAG_NAME: ${{ github.ref_name }}
-        run: |
-          $v = $env:TAG_NAME -replace '^v', ''
-          "version=$v" | Out-File -Append -FilePath $env:GITHUB_OUTPUT -Encoding utf8
+      - name: Checkout
+        uses: actions/checkout@v6
 
       - name: Build
         env:
-          VERSION: ${{ steps.ver.outputs.version }}
-        run: task release VERSION=$env:VERSION
+          TAG_NAME: ${{ github.ref_name }}
+        run: pwsh -ExecutionPolicy Bypass -File build.ps1 -Version "$env:TAG_NAME"
 
-      - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
+      - name: Package
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          $version = $env:TAG_NAME -replace '^v', ''
+          Compress-Archive -Path out/tally.exe -DestinationPath "out/tally-$version-x64.zip"
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v3
         with:
-          files: out/tally-${{ steps.ver.outputs.version }}-x64.zip
+          files: out/tally-*-x64.zip

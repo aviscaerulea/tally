@@ -14,13 +14,10 @@
 
 ### ビルド手順
 
-PowerShell (pwsh) で以下を実行:
+PowerShell（pwsh）で以下を実行する。`build.ps1` が Visual Studio の開発環境を読み込むため、事前の有効化は要らない。
 
 ```powershell
-# Visual Studio の開発環境をロード
-Enable-VSDev
-
-# デバッグビルド
+# ビルド
 task build
 
 # リリースビルド（zip パッケージ付き）
@@ -32,14 +29,14 @@ task clean
 
 ### 成果物
 
-- デバッグ: `out/tally.exe`
-- リリース: `out/tally-1.1.0-x64.zip`
+- ビルド：`out/tally.exe`
+- リリース：`out/tally-{version}-x64.zip`（version は `git describe` の値から先頭の `v` を除いたもの）
 
 ## テスト方法
 
 ### 自動テスト
 
-`tally_test.cpp` が `spec.md` の要件を番号ごとに確かめる。Visual Studio の開発環境をロードしてから実行する。
+`tally_test.cpp` が `spec.md` の要件を番号ごとに確かめる。
 
 ```powershell
 task test

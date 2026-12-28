@@ -9,7 +9,9 @@
 !/README.en.md
 !/spec.md
 !/Taskfile.yml
+!/build.ps1
 !/tally.cpp
+!/tally.rc
 !/tally_test.cpp
 
 # 管理対象ディレクトリ
