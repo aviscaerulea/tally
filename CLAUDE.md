@@ -56,7 +56,7 @@ task test
 ## リリース方法
 
 1. `task test` が全件通ることを確かめる（GHA はテストを実行しない）
-2. `gh-release` スキルでリリースする（main とタグの push から Scoop bucket の更新まで行う）
+2. `release` スキルでリリースする（main とタグの push から Scoop bucket の更新まで行う）
 
 `task release` は手元に ZIP を作るだけで、公開はしない。
 
